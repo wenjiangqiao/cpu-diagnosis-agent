@@ -1,0 +1,53 @@
+# 智能服务器CPU诊断Agent配置文件
+
+# AI配置
+ai:
+  # AI服务提供商: siliconflow, openai, azure, kimi, ollama 等
+  provider: siliconflow
+  # API密钥 (现在使用硬编码，如需覆盖可在此填写)
+  api_key: ""
+  # API基础URL
+  base_url: https://api.siliconflow.cn/v1
+  # 使用的模型
+  model: THUDM/GLM-4-9B-0414
+  # 温度参数 (0-2, 越低越确定性)
+  temperature: 0.3
+  # 最大token数
+  max_tokens: 4096
+
+# 服务器配置
+servers:
+  # 默认SSH连接超时(秒)
+  ssh_timeout: 30
+  # 远程命令执行超时(秒)
+  command_timeout: 60
+  # 并发诊断的最大服务器数
+  max_concurrent: 5
+
+# 诊断配置
+diagnosis:
+  # CPU使用率阈值(%)
+  cpu_threshold: 80
+  # 高负载进程数量阈值
+  high_load_process_threshold: 5
+  # 采集历史数据点数
+  history_data_points: 10
+  # 采集间隔(秒)
+  sample_interval: 2
+
+# 日志配置
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/cpu_diagnosis.log
+  max_size: 10MB
+  backup_count: 5
+
+# 报告配置
+report:
+  # 报告输出目录
+  output_dir: reports
+  # 报告格式: markdown, json, html
+  formats:
+    - markdown
+    - json
